@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Capminds App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="toggle-btn" onclick="toggleSidebar()">☰</div>
+    <div class="logo">
+      <img src="logo.png" alt="logo">
+      <span>CAPMINDS</span>
+    </div>
+
+    <div class="menu">
+      <p class="active">📅 Calendar</p>
+      <p>⬛ Dashboard</p>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- Header -->
+    <div class="header">
+      <button class="book-btn" id="openModalBtn">+ Book Appointment</button>
+    </div>
+
+    <!-- Calendar Section -->
+    <div class="calendar-box">
+
+      <div class="calendar-top">
+        <div>
+          <button>◀</button>
+          <span>January 18, 2023</span>
+          <button>▶</button>
+        </div>
+        <div>
+          <button>Today</button>
+          <button>Month</button>
+        </div>
+      </div>
+
+
+      <div class="days">
+        <div>SUNDAY</div><div>MONDAY</div><div>TUESDAY</div>
+        <div>WEDNESDAY</div><div>THURSDAY</div><div>FRIDAY</div><div>SATURDAY</div>
+      </div>
+
+      <div class="calendar" id="calendar"></div>
+
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+      <h3>Practice Dashboard</h3>
+
+      <div class="filters">
+        <input id="searchPatient" placeholder="Patient Search">
+        <input id="searchDoctor" placeholder="Doctor Search">
+        <input type="date">
+        <input type="date">
+        <button class="update-btn">Update</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Hospital</th>
+            <th>Specialty</th>
+            <th>Select Date</th>
+            <th>Select Time</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="appointmentTable"></tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+
+    <div class="modal-header">
+      <h3>Schedule Appointment</h3>
+      <span onclick="closeModal()">✖</span>
+    </div>
+
+    <div class="form-grid">
+      <input id="patient" placeholder="Patient Name">
+      <input id="doctor" placeholder="Doctor Name">
+      <input id="hospital" placeholder="Hospital Name">
+      <input id="specialty" placeholder="Specialty">
+      <input type="date" id="date">
+      <input type="time" id="time">
+    </div>
+
+    <textarea id="reason" placeholder="Reason"></textarea>
+
+    <div class="modal-actions">
+      <button onclick="closeModal()">Cancel</button>
+      <button onclick="saveAppointment()" class="save-btn">Save</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
